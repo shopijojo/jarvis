@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>uman now — kit d'identité</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e6e2d8; font-family:'Archivo',Helvetica,Arial,sans-serif; color:#16181d; }
+  a { color: #a9814e; }
+  a:hover { color: #8a6a3e; }
+
+  :root {
+    --ink: #16181d;
+    --accent: #a9814e;
+  }
+
+  .page { min-height:100vh; padding:64px 56px 96px; }
+  .intro { max-width:1200px; margin:0 auto 52px; }
+  .eyebrow { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.34em; text-transform:uppercase; color:rgba(22,24,29,.5); }
+  .intro h1 { font-family:'Archivo',sans-serif; font-weight:800; font-size:42px; line-height:1.05; margin:14px 0 10px; letter-spacing:-.02em; }
+  .intro h1 .accent { color:var(--accent); }
+  .intro p { max-width:600px; margin:0; font-size:15px; line-height:1.6; color:rgba(22,24,29,.62); }
+
+  .grid { display:flex; flex-wrap:wrap; gap:28px; max-width:1200px; margin:0 auto; align-items:stretch; }
+
+  .card { display:flex; flex-direction:column; border-radius:16px; overflow:hidden; background:#f6f3ec; box-shadow:0 1px 2px rgba(0,0,0,.06), 0 30px 50px -30px rgba(0,0,0,.4); }
+  .card-head { padding:15px 22px; border-bottom:1px solid rgba(0,0,0,.07); font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.26em; color:rgba(22,24,29,.5); }
+  .card-head.split { display:flex; justify-content:space-between; align-items:center; }
+
+  .card-full { width:100%; }
+  .card-half { width:372px; }
+
+  .lockup-row { display:flex; flex-wrap:wrap; }
+  .lockup-panel { flex:1; min-width:300px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:70px 40px; }
+  .lockup-panel.light { background:#f6f3ec; }
+  .lockup-panel.dark { background:#14161b; }
+  .logotype { display:flex; align-items:center; font-family:'Archivo',sans-serif; font-weight:800; font-size:64px; letter-spacing:-2px; }
+  .logotype .u-ink { color:var(--ink); }
+  .logotype .u-ink.on-dark { color:#f2efe7; }
+  .logotype .u-accent { color:var(--accent); }
+  .logotype .u-symbol { width:13px; height:13px; background:var(--accent); border-radius:2px; margin-left:8px; align-self:flex-end; margin-bottom:13px; }
+  .tagline { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:rgba(22,24,29,.5); }
+  .tagline.on-dark { color:rgba(242,239,231,.5); }
+
+  .stacked-body { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:56px 40px; line-height:.9; }
+  .stacked-word { font-family:'Archivo',sans-serif; font-weight:800; font-size:52px; letter-spacing:-2px; color:var(--ink); }
+  .stacked-now { display:flex; align-items:flex-end; font-family:'Archivo',sans-serif; font-weight:800; font-size:52px; letter-spacing:-2px; color:var(--accent); }
+  .stacked-now .u-symbol { width:11px; height:11px; background:var(--accent); border-radius:2px; margin-left:6px; margin-bottom:9px; }
+
+  .icon-body { flex:1; display:flex; align-items:center; justify-content:center; gap:26px; padding:44px 40px; }
+  .app-icon { width:120px; height:120px; border-radius:27px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:26px; box-shadow:0 12px 24px -10px rgba(0,0,0,.5); }
+  .app-icon.on-ink { background:var(--ink); }
+  .app-icon.on-accent { background:var(--accent); }
+  .app-icon .letters { display:flex; align-items:flex-end; font-family:'Archivo',sans-serif; font-weight:900; font-size:56px; line-height:.7; }
+
+  .favicon-body { flex:1; display:flex; align-items:center; justify-content:center; gap:20px; padding:44px 40px; }
+  .favicon { background:var(--ink); display:flex; align-items:flex-end; justify-content:center; }
+  .favicon .letters { display:flex; align-items:flex-end; font-family:'Archivo',sans-serif; font-weight:900; line-height:.7; }
+
+  .mock-wrap { padding:40px; display:flex; justify-content:center; }
+  .phone-mock { width:340px; border-radius:26px; overflow:hidden; background:#fff; box-shadow:0 20px 40px -20px rgba(0,0,0,.35); border:1px solid rgba(0,0,0,.06); }
+  .phone-head { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid rgba(0,0,0,.06); }
+  .phone-logo { display:flex; align-items:center; font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; letter-spacing:-.02em; }
+  .avatar { width:30px; height:30px; border-radius:50%; background:rgba(0,0,0,.06); }
+  .phone-body { padding:20px 18px; display:flex; flex-direction:column; gap:12px; }
+  .phone-label { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:rgba(22,24,29,.45); }
+  .phone-line { display:flex; align-items:center; gap:12px; }
+  .dot-round { width:10px; height:10px; border-radius:50%; background:var(--accent); }
+  .dot-square { width:10px; height:10px; border-radius:2px; background:var(--ink); }
+  .phone-line-text { font-family:'Archivo',sans-serif; font-weight:600; font-size:16px; color:var(--ink); }
+  .phone-connector { height:2px; margin-left:4px; width:2px; background:rgba(0,0,0,.15); }
+  .phone-cta { margin-top:8px; border:none; border-radius:12px; background:var(--ink); color:#f2efe7; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; padding:14px; cursor:pointer; width:100%; }
+
+  @media (max-width: 900px) {
+    .page { padding:40px 20px 64px; }
+    .card-half { width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="intro">
+    <div class="eyebrow">Piste 1b · système</div>
+    <h1>uman<span class="accent">now</span> — kit d'identité</h1>
+    <p>Le grotesque gras bicolore décliné en lockup principal, icône d'application, favicon et usages produit. Palette : encre noire <strong style="font-weight:600;">#16181d</strong> et accent doré <strong style="font-weight:600;">#a9814e</strong>.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- PRIMARY LOCKUP -->
+    <div class="card card-full">
+      <div class="card-head split">
+        <span>LOGO PRINCIPAL</span>
+        <span>HORIZONTAL</span>
+      </div>
+      <div class="lockup-row">
+        <div class="lockup-panel light">
+          <div class="logotype">
+            <span class="u-ink">uman</span><span class="u-accent">now</span>
+            <span class="u-symbol"></span>
+          </div>
+          <div class="tagline">Premium transfers</div>
+        </div>
+        <div class="lockup-panel dark">
+          <div class="logotype">
+            <span class="u-ink on-dark">uman</span><span class="u-accent">now</span>
+            <span class="u-symbol"></span>
+          </div>
+          <div class="tagline on-dark">Premium transfers</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STACKED -->
+    <div class="card card-half">
+      <div class="card-head">EMPILÉ</div>
+      <div class="stacked-body">
+        <div class="stacked-word">uman</div>
+        <div class="stacked-now">
+          now<span class="u-symbol"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- APP ICON -->
+    <div class="card card-half">
+      <div class="card-head">ICÔNE D'APP</div>
+      <div class="icon-body">
+        <div class="app-icon on-ink">
+          <div class="letters"><span style="color:#f2efe7;">u</span><span class="u-accent">n</span></div>
+        </div>
+        <div class="app-icon on-accent">
+          <div class="letters"><span style="color:#f2efe7;">u</span><span style="color:var(--ink);">n</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAVICON / SIZES -->
+    <div class="card card-half">
+      <div class="card-head">FAVICON · RÉDUCTION</div>
+      <div class="favicon-body">
+        <div class="favicon" style="width:64px; height:64px; border-radius:14px; padding-bottom:13px;">
+          <div class="letters" style="font-size:30px;"><span style="color:#f2efe7;">u</span><span class="u-accent">n</span></div>
+        </div>
+        <div class="favicon" style="width:40px; height:40px; border-radius:9px; padding-bottom:8px;">
+          <div class="letters" style="font-size:19px;"><span style="color:#f2efe7;">u</span><span class="u-accent">n</span></div>
+        </div>
+        <div class="favicon" style="width:24px; height:24px; border-radius:6px; padding-bottom:5px;">
+          <div class="letters" style="font-size:11px;"><span style="color:#f2efe7;">u</span><span class="u-accent">n</span></div>
+        </div>
+        <div style="width:16px; height:16px; border-radius:4px; background:var(--ink);"></div>
+      </div>
+    </div>
+
+    <!-- IN-APP HEADER MOCK -->
+    <div class="card card-full">
+      <div class="card-head">EN CONTEXTE · EN-TÊTE APP</div>
+      <div class="mock-wrap">
+        <div class="phone-mock">
+          <div class="phone-head">
+            <div class="phone-logo"><span style="color:var(--ink);">uman</span><span class="u-accent">now</span></div>
+            <div class="avatar"></div>
+          </div>
+          <div class="phone-body">
+            <div class="phone-label">Prochain transfert</div>
+            <div class="phone-line">
+              <div class="dot-round"></div>
+              <div class="phone-line-text">Aéroport CDG · Terminal 2E</div>
+            </div>
+            <div class="phone-connector"></div>
+            <div class="phone-line">
+              <div class="dot-square"></div>
+              <div class="phone-line-text">12 rue de Rivoli, Paris</div>
+            </div>
+            <button class="phone-cta">Réserver maintenant</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

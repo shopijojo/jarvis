@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Uman Now — Transferts privés vers Ouman</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,500&family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Heebo:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e6e2d8; font-family:'Archivo','Heebo',Helvetica,Arial,sans-serif; color:#16181d; }
+  a { color: #a9814e; text-decoration: none; }
+  a:hover { color: #8a6a3e; }
+  input, select, textarea { font-family: 'Archivo', 'Heebo', Helvetica, Arial, sans-serif; }
+  select { background-image: none; }
+  ::placeholder { color: rgba(22,24,29,.38); }
+  button { font-family: inherit; }
+  .hidden { display: none !important; }
+
+  header { position:sticky; top:0; z-index:50; backdrop-filter:blur(12px); background:rgba(230,226,216,.82); border-bottom:1px solid rgba(22,24,29,.08); }
+  .header-inner { max-width:1180px; margin:0 auto; padding:16px 40px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { display:flex; align-items:center; font-family:'Archivo',sans-serif; font-weight:800; font-size:24px; letter-spacing:-.03em; cursor:pointer; }
+  .logo .dot { width:8px; height:8px; background:#a9814e; border-radius:2px; margin-inline-start:6px; align-self:flex-end; margin-bottom:6px; }
+  nav { display:flex; align-items:center; gap:22px; }
+  nav a.navlink { font-family:'Space Mono','Heebo',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(22,24,29,.6); }
+  .lang-toggle { display:flex; border:1px solid rgba(22,24,29,.16); border-radius:10px; overflow:hidden; }
+  .lang-toggle button { border:none; padding:8px 12px; cursor:pointer; font-size:11px; font-weight:700; letter-spacing:.06em; background:transparent; color:rgba(22,24,29,.6); }
+  .lang-toggle button.active { background:#16181d; color:#f2efe7; }
+  .btn-reserve { border:none; border-radius:11px; background:#16181d; color:#f2efe7; font-weight:700; font-size:14px; padding:11px 22px; cursor:pointer; }
+  .btn-reserve:hover { background:#000; }
+
+  .hero { background:#14161b; color:#f2efe7; overflow:hidden; }
+  .hero-inner { max-width:1180px; margin:0 auto; padding:88px 40px 96px; display:grid; grid-template-columns:1.05fr .95fr; gap:64px; align-items:center; }
+  .badge { display:inline-flex; align-items:center; gap:9px; padding:7px 14px; border:1px solid rgba(242,239,231,.22); border-radius:100px; font-family:'Space Mono','Heebo',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:rgba(242,239,231,.75); }
+  .badge .pulse { width:7px; height:7px; border-radius:50%; background:#a9814e; box-shadow:0 0 0 4px rgba(169,129,78,.28); }
+  h1.hero-title { font-family:'Archivo','Heebo',sans-serif; font-weight:800; font-size:62px; line-height:1.05; letter-spacing:-.025em; margin:26px 0 22px; }
+  h1.hero-title .accent { color:#a9814e; }
+  .hero-sub { max-width:440px; margin:0 0 34px; font-size:17px; line-height:1.65; color:rgba(242,239,231,.72); }
+  .hero-actions { display:flex; flex-wrap:wrap; gap:14px; }
+  .btn-primary { border:none; border-radius:13px; background:#a9814e; color:#f2efe7; font-weight:700; font-size:16px; padding:16px 30px; cursor:pointer; }
+  .btn-primary:hover { background:#c49a5f; }
+  .btn-secondary { display:inline-flex; align-items:center; border-radius:13px; border:1px solid rgba(242,239,231,.28); color:#f2efe7; font-weight:600; font-size:16px; padding:16px 26px; }
+  .btn-secondary:hover { border-color:rgba(242,239,231,.6); }
+  .hero-img-wrap { position:relative; width:100%; max-width:540px; margin-inline-start:auto; aspect-ratio:3/2; border-radius:22px; overflow:hidden; box-shadow:0 40px 80px -40px rgba(0,0,0,.7); }
+  .hero-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+
+  .stats { border-bottom:1px solid rgba(22,24,29,.08); }
+  .stats-inner { max-width:1180px; margin:0 auto; padding:44px 40px; display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .stat { display:flex; flex-direction:column; gap:6px; }
+  .stat + .stat { border-inline-start:1px solid rgba(22,24,29,.1); padding-inline-start:32px; }
+  .stat-num { font-family:'Archivo',sans-serif; font-weight:800; font-size:46px; line-height:1; letter-spacing:-.02em; color:#16181d; text-align:start; }
+  .stat-num .accent { color:#a9814e; }
+  .stat-label { font-family:'Space Mono','Heebo',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(22,24,29,.5); }
+
+  section.section { max-width:1180px; margin:0 auto; padding:96px 40px; }
+  .kicker { font-family:'Space Mono','Heebo',monospace; font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:#a9814e; margin-bottom:14px; }
+  h2.section-title { font-family:'Archivo','Heebo',sans-serif; font-weight:800; font-size:44px; line-height:1.05; letter-spacing:-.02em; margin:0 0 54px; max-width:520px; }
+
+  .process-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .process-card { background:#f6f3ec; border:1px solid rgba(22,24,29,.06); border-radius:18px; padding:34px 30px 36px; display:flex; flex-direction:column; gap:16px; }
+  .process-num { font-family:'Space Mono',monospace; font-weight:700; font-size:15px; color:#a9814e; text-align:start; }
+  .process-card h3 { font-family:'Archivo','Heebo',sans-serif; font-weight:700; font-size:21px; letter-spacing:-.01em; margin:0; }
+  .process-card p { margin:0; font-size:15px; line-height:1.6; color:rgba(22,24,29,.6); }
+
+  .fleet-section { background:#efeae0; border-top:1px solid rgba(22,24,29,.07); border-bottom:1px solid rgba(22,24,29,.07); }
+  .fleet-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:18px; }
+  .fleet-card { background:#f6f3ec; border:1px solid rgba(22,24,29,.07); border-radius:16px; padding:26px 24px; display:flex; flex-direction:column; gap:20px; min-height:160px; justify-content:space-between; }
+  .fleet-card.dark { background:#16181d; border-color:#16181d; color:#f2efe7; }
+  .fleet-pax-label { font-family:'Space Mono','Heebo',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:rgba(22,24,29,.45); }
+  .fleet-card.dark .fleet-pax-label { color:rgba(242,239,231,.5); }
+  .fleet-num { font-family:'Archivo',sans-serif; font-weight:800; font-size:38px; line-height:1; letter-spacing:-.02em; color:#a9814e; text-align:start; }
+  .fleet-card.dark .fleet-num { font-size:34px; }
+  .fleet-name { font-family:'Archivo','Heebo',sans-serif; font-weight:700; font-size:16px; margin-top:8px; }
+
+  .cta-section { background:#14161b; color:#f2efe7; }
+  .cta-inner { max-width:1180px; margin:0 auto; padding:92px 40px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:24px; }
+  .cta-inner h2 { font-family:'Archivo','Heebo',sans-serif; font-weight:800; font-size:48px; line-height:1.04; letter-spacing:-.025em; margin:0; max-width:640px; }
+  .cta-inner h2 .accent { color:#a9814e; }
+  .cta-inner p { margin:0; max-width:440px; font-size:17px; line-height:1.6; color:rgba(242,239,231,.7); }
+
+  footer { max-width:1180px; margin:0 auto; padding:40px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+  footer .logo { font-size:18px; }
+  footer .footer-copy { font-family:'Space Mono','Heebo',monospace; font-size:11px; letter-spacing:.08em; color:rgba(22,24,29,.5); }
+
+  /* RESERVATION */
+  #reservation-screen { max-width:760px; margin:0 auto; padding:64px 40px 96px; }
+  h1.res-title { font-family:'Archivo','Heebo',sans-serif; font-weight:800; font-size:42px; line-height:1.05; letter-spacing:-.02em; margin:0 0 8px; }
+  .res-sub { margin:0 0 44px; font-size:16px; color:rgba(22,24,29,.6); }
+  .form-card { background:#f6f3ec; border:1px solid rgba(22,24,29,.07); border-radius:20px; padding:32px; margin-bottom:22px; }
+  .form-card-title { font-family:'Archivo','Heebo',sans-serif; font-weight:700; font-size:20px; letter-spacing:-.01em; margin-bottom:26px; }
+  .field { display:block; margin-bottom:22px; }
+  .field-label { display:block; font-family:'Space Mono','Heebo',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:rgba(22,24,29,.5); margin-bottom:9px; }
+  .select-wrap { position:relative; }
+  .select-wrap select { width:100%; appearance:none; -webkit-appearance:none; border:1px solid rgba(22,24,29,.18); border-radius:12px; background:#fff; padding:14px 15px; font-size:15px; color:#16181d; cursor:pointer; }
+  .select-wrap select:focus { border-color:#a9814e; outline:none; }
+  .select-caret { position:absolute; inset-inline-end:15px; top:50%; transform:translateY(-50%); pointer-events:none; color:rgba(22,24,29,.5); font-size:12px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .row2.mb22 { margin-bottom:22px; }
+  .row2.mb16 { margin-bottom:16px; }
+  input[type=date], input[type=time], input[type=number], input[type=text], input[type=email], input[type=tel], textarea {
+    width:100%; border:1px solid rgba(22,24,29,.18); border-radius:12px; background:#fff; padding:13px 15px; font-size:15px; color:#16181d;
+  }
+  textarea { resize:vertical; line-height:1.5; }
+  input:focus, textarea:focus { border-color:#a9814e; outline:none; }
+
+  .price-box { background:#14161b; border-radius:20px; padding:30px 32px; margin-bottom:26px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; }
+  .price-kicker { font-family:'Space Mono','Heebo',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:rgba(242,239,231,.55); }
+  .price-row { display:flex; align-items:baseline; gap:14px; margin-top:8px; }
+  .price-competitor { font-family:'Archivo',sans-serif; font-weight:600; font-size:24px; color:rgba(242,239,231,.4); text-decoration:line-through; }
+  .price-ours { font-family:'Archivo',sans-serif; font-weight:800; font-size:48px; letter-spacing:-.02em; color:#a9814e; }
+  .price-note { font-size:13px; color:rgba(242,239,231,.55); margin-top:4px; }
+
+  .btn-submit { width:100%; border:none; border-radius:14px; background:#16181d; color:#f2efe7; font-weight:700; font-size:17px; padding:18px; cursor:pointer; }
+  .btn-submit:hover { background:#000; }
+  .reassure { text-align:center; margin:18px 0 0; font-size:13px; line-height:1.5; color:rgba(22,24,29,.55); }
+
+  .confirm-box { background:#f6f3ec; border:1px solid rgba(22,24,29,.07); border-radius:22px; padding:48px 40px; text-align:center; }
+  .confirm-check { width:58px; height:58px; border-radius:50%; background:#a9814e; display:flex; align-items:center; justify-content:center; margin:0 auto 24px; color:#f2efe7; font-size:26px; font-weight:800; }
+  h1.confirm-title { font-family:'Archivo','Heebo',sans-serif; font-weight:800; font-size:34px; line-height:1.1; letter-spacing:-.02em; margin:0 0 10px; }
+  .confirm-body { margin:0 0 32px; font-size:16px; line-height:1.6; color:rgba(22,24,29,.6); }
+  .summary-box { text-align:start; background:#fff; border:1px solid rgba(22,24,29,.08); border-radius:14px; padding:22px 24px; margin-bottom:30px; display:flex; flex-direction:column; gap:14px; }
+  .summary-row { display:flex; justify-content:space-between; gap:16px; }
+  .summary-row .label { font-family:'Space Mono','Heebo',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:rgba(22,24,29,.5); }
+  .summary-row .value { font-family:'Archivo','Heebo',sans-serif; font-weight:600; font-size:15px; text-align:end; }
+  .summary-divider { height:1px; background:rgba(22,24,29,.08); }
+  .btn-back { border:none; border-radius:13px; background:#16181d; color:#f2efe7; font-weight:700; font-size:15px; padding:15px 30px; cursor:pointer; }
+  .btn-back:hover { background:#000; }
+
+  @media (max-width: 860px) {
+    .header-inner { padding:14px 20px; flex-wrap:wrap; gap:12px; }
+    nav { gap:14px; flex-wrap:wrap; }
+    .hero-inner { grid-template-columns:1fr; padding:56px 20px 64px; gap:40px; }
+    h1.hero-title { font-size:40px; }
+    .stats-inner { grid-template-columns:1fr; gap:24px; padding:32px 20px; }
+    .stat + .stat { border-inline-start:none; padding-inline-start:0; border-top:1px solid rgba(22,24,29,.1); padding-top:24px; }
+    section.section { padding:64px 20px; }
+    h2.section-title { font-size:32px; }
+    .process-grid { grid-template-columns:1fr; }
+    .fleet-grid { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .cta-inner { padding:64px 20px; }
+    .cta-inner h2 { font-size:34px; }
+    footer { padding:28px 20px; }
+    #reservation-screen { padding:40px 20px 64px; }
+    .row2 { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="app" dir="ltr">
+
+  <header>
+    <div class="header-inner">
+      <div class="logo" id="logo-home"><span style="color:#16181d;">uman</span><span style="color:#a9814e;">now</span><span class="dot"></span></div>
+      <nav>
+        <a href="#process" class="navlink" data-i18n="how">Comment ça marche</a>
+        <a href="#flotte" class="navlink" data-i18n="fleetNav">Flotte</a>
+        <div class="lang-toggle">
+          <button id="btn-fr" class="active">FR</button>
+          <button id="btn-he">עברית</button>
+        </div>
+        <button class="btn-reserve" id="btn-reserve-nav" data-i18n="reserve">Réserver</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HOME SCREEN ============ -->
+  <main id="home-screen">
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="badge"><span class="pulse"></span><span data-i18n="badge">Rosh Hashana 5786</span></div>
+          <h1 class="hero-title"><span data-i18n="heroPre">Votre transfert privé vers</span> <span class="accent" data-i18n="heroAccent">Ouman</span></h1>
+          <p class="hero-sub" data-i18n="heroSub">Depuis tous les aéroports d'Europe. Taxi, van, sprinter ou autocar. Prix transparents, service soigné, réponse garantie sous 48h.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="btn-reserve-hero" data-i18n="btnPrimary">Demander un transfert</button>
+            <a href="#process" class="btn-secondary" data-i18n="btnSecondary">Comment ça marche</a>
+          </div>
+        </div>
+        <div class="hero-img-wrap">
+          <img src="hero-uman.jpeg" alt="Ouman">
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stats-inner">
+        <div class="stat">
+          <div class="stat-num">27<span class="accent">+</span></div>
+          <div class="stat-label" data-i18n="statA">Points de départ</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">7</div>
+          <div class="stat-label" data-i18n="statB">Types de véhicules</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">48<span class="accent" style="font-size:26px;">h</span></div>
+          <div class="stat-label" data-i18n="statC">Réponse garantie</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <div class="kicker" data-i18n="procKicker">Processus</div>
+      <h2 class="section-title" data-i18n="procTitle">Simple comme bonjour</h2>
+      <div class="process-grid">
+        <div class="process-card">
+          <div class="process-num">01</div>
+          <h3 data-i18n="s1t">Remplissez le formulaire</h3>
+          <p data-i18n="s1b">Votre départ, vos dates, le nombre de passagers. 2 minutes suffisent.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-num">02</div>
+          <h3 data-i18n="s2t">On confirme la dispo</h3>
+          <p data-i18n="s2b">Vous recevez une confirmation par email avec le prix final sous 24–48h.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-num">03</div>
+          <h3 data-i18n="s3t">Paiement & départ</h3>
+          <p data-i18n="s3b">Réglez en ligne par carte. Le chauffeur vous attend à l'heure convenue.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="flotte" class="fleet-section">
+      <div class="section">
+        <div class="kicker" data-i18n="fleetKicker">Flotte</div>
+        <h2 class="section-title" data-i18n="fleetTitle">Pour tous les groupes</h2>
+        <div class="fleet-grid">
+          <div class="fleet-card">
+            <div class="fleet-pax-label" data-i18n="pax">Passagers</div>
+            <div><div class="fleet-num">1–4</div><div class="fleet-name" data-i18n="v1">Taxi / Berline</div></div>
+          </div>
+          <div class="fleet-card">
+            <div class="fleet-pax-label" data-i18n="pax">Passagers</div>
+            <div><div class="fleet-num">1–4</div><div class="fleet-name" data-i18n="v2">Jeep / SUV</div></div>
+          </div>
+          <div class="fleet-card">
+            <div class="fleet-pax-label" data-i18n="pax">Passagers</div>
+            <div><div class="fleet-num">5–7</div><div class="fleet-name" data-i18n="v3">Minivan</div></div>
+          </div>
+          <div class="fleet-card">
+            <div class="fleet-pax-label" data-i18n="pax">Passagers</div>
+            <div><div class="fleet-num">15</div><div class="fleet-name" data-i18n="v4">Sprinter</div></div>
+          </div>
+          <div class="fleet-card">
+            <div class="fleet-pax-label" data-i18n="pax">Passagers</div>
+            <div><div class="fleet-num">29</div><div class="fleet-name" data-i18n="v5">Midibus</div></div>
+          </div>
+          <div class="fleet-card">
+            <div class="fleet-pax-label" data-i18n="pax">Passagers</div>
+            <div><div class="fleet-num">50</div><div class="fleet-name" data-i18n="v6">Autocar</div></div>
+          </div>
+          <div class="fleet-card">
+            <div class="fleet-pax-label" data-i18n="pax">Passagers</div>
+            <div><div class="fleet-num">80</div><div class="fleet-name" data-i18n="v7">Grand car</div></div>
+          </div>
+          <div class="fleet-card dark">
+            <div class="fleet-pax-label" data-i18n="onDemand">Sur demande</div>
+            <div><div class="fleet-num">VIP</div><div class="fleet-name" data-i18n="business">Business</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-inner">
+        <h2><span data-i18n="ctaPre">Prêt à partir vers</span> <span class="accent" data-i18n="ctaAccent">Ouman</span> <span data-i18n="ctaPost">?</span></h2>
+        <p data-i18n="ctaSub">Faites votre demande en 2 minutes. Réponse sous 48h, sans engagement.</p>
+        <button class="btn-primary" id="btn-reserve-cta" style="margin-top:6px;" data-i18n="btnPrimary">Demander un transfert</button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="logo"><span style="color:#16181d;">uman</span><span style="color:#a9814e;">now</span></div>
+      <div class="footer-copy" data-i18n="footer">© 2025 Uman Now — Transferts privés vers Ouman</div>
+    </footer>
+
+  </main>
+
+  <!-- ============ RESERVATION SCREEN ============ -->
+  <main id="reservation-screen" class="hidden">
+
+    <div id="form-view">
+      <div class="kicker" data-i18n="resKicker">Réservation</div>
+      <h1 class="res-title" data-i18n="resTitle">Demande de transfert</h1>
+      <p class="res-sub" data-i18n="resSub">Vers Ouman — Rosh Hashana 5786</p>
+
+      <form id="reservation-form">
+
+        <div class="form-card">
+          <div class="form-card-title" data-i18n="trajet">Votre trajet</div>
+
+          <label class="field">
+            <span class="field-label" data-i18n="departLabel">Point de départ</span>
+            <div class="select-wrap">
+              <select name="depart" id="select-depart" required>
+                <option value="" data-i18n="departPrompt">Choisissez un départ</option>
+              </select>
+              <span class="select-caret">▾</span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-i18n="vehicleLabel">Type de véhicule</span>
+            <div class="select-wrap">
+              <select name="vehicule" id="select-vehicule" required>
+                <option value="" data-i18n="vehiclePrompt">Choisissez un véhicule</option>
+              </select>
+              <span class="select-caret">▾</span>
+            </div>
+          </label>
+
+          <div class="row2 mb16">
+            <label class="field" style="margin-bottom:0;">
+              <span class="field-label" data-i18n="dateLabel">Date souhaitée</span>
+              <input type="date" name="date" required>
+            </label>
+            <label class="field" style="margin-bottom:0;">
+              <span class="field-label" data-i18n="timeLabel">Horaire estimé</span>
+              <input type="time" name="horaire">
+            </label>
+          </div>
+
+          <div class="row2 mb22">
+            <label class="field" style="margin-bottom:0;">
+              <span class="field-label" data-i18n="paxLabel">Passagers</span>
+              <input type="number" name="passagers" min="1" value="1">
+            </label>
+            <label class="field" style="margin-bottom:0;">
+              <span class="field-label" data-i18n="bagsLabel">Bagages</span>
+              <input type="number" name="bagages" min="0" value="1">
+            </label>
+          </div>
+
+          <label class="field" style="margin-bottom:0;">
+            <span class="field-label" data-i18n="specialLabel">Demandes spéciales (optionnel)</span>
+            <textarea name="notes" rows="3" id="notes-textarea"></textarea>
+          </label>
+        </div>
+
+        <div class="form-card">
+          <div class="form-card-title" data-i18n="contact">Vos coordonnées</div>
+          <label class="field">
+            <span class="field-label" data-i18n="nameLabel">Nom complet</span>
+            <input type="text" name="nom" id="nom-input" required>
+          </label>
+          <div class="row2">
+            <label class="field" style="margin-bottom:0;">
+              <span class="field-label" data-i18n="emailLabel">Email</span>
+              <input type="email" name="email" required placeholder="vous@email.com">
+            </label>
+            <label class="field" style="margin-bottom:0;">
+              <span class="field-label" data-i18n="whatsappLabel">WhatsApp</span>
+              <input type="tel" name="whatsapp" placeholder="+33 6 12 34 56 78">
+            </label>
+          </div>
+        </div>
+
+        <div class="price-box hidden" id="price-box">
+          <div class="price-kicker" data-i18n="priceKicker">Prix estimé</div>
+          <div class="price-row">
+            <span class="price-competitor" id="price-competitor"></span>
+            <span class="price-ours" id="price-ours"></span>
+          </div>
+          <div class="price-note" data-i18n="priceNote">Prix final confirmé sous 48h</div>
+        </div>
+
+        <button type="submit" class="btn-submit" data-i18n="submit">Envoyer ma demande</button>
+        <p class="reassure" data-i18n="reassure">Pas de paiement maintenant. Vous recevrez un lien de paiement après confirmation de disponibilité.</p>
+      </form>
+    </div>
+
+    <div id="confirm-view" class="hidden">
+      <div class="confirm-box">
+        <div class="confirm-check">✓</div>
+        <div class="kicker" data-i18n="confKicker">Demande envoyée</div>
+        <h1 class="confirm-title"><span data-i18n="thanks">Merci</span> <span id="confirm-name"></span></h1>
+        <p class="confirm-body" data-i18n="confBody">Notre équipe vous répond sous 48h avec le prix final et un lien de paiement.</p>
+
+        <div class="summary-box">
+          <div class="summary-row"><span class="label" data-i18n="sumDepart">Départ</span><span class="value" id="sum-depart"></span></div>
+          <div class="summary-divider"></div>
+          <div class="summary-row"><span class="label" data-i18n="sumVehicle">Véhicule</span><span class="value" id="sum-vehicule"></span></div>
+          <div class="summary-divider"></div>
+          <div class="summary-row"><span class="label" data-i18n="sumDate">Date & horaire</span><span class="value" id="sum-date"></span></div>
+          <div class="summary-divider"></div>
+          <div class="summary-row"><span class="label" data-i18n="sumPax">Passagers</span><span class="value" id="sum-pax"></span></div>
+        </div>
+
+        <button class="btn-back" id="btn-back-home" data-i18n="backHome">Retour à l'accueil</button>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+const FR = {
+  dir: 'ltr',
+  how: 'Comment ça marche', fleetNav: 'Flotte', reserve: 'Réserver',
+  badge: 'Rosh Hashana 5786',
+  heroPre: 'Votre transfert privé vers', heroAccent: 'Ouman',
+  heroSub: "Depuis tous les aéroports d'Europe. Taxi, van, sprinter ou autocar. Prix transparents, service soigné, réponse garantie sous 48h.",
+  btnPrimary: 'Demander un transfert', btnSecondary: 'Comment ça marche',
+  statA: 'Points de départ', statB: 'Types de véhicules', statC: 'Réponse garantie',
+  procKicker: 'Processus', procTitle: 'Simple comme bonjour',
+  s1t: 'Remplissez le formulaire', s1b: 'Votre départ, vos dates, le nombre de passagers. 2 minutes suffisent.',
+  s2t: 'On confirme la dispo', s2b: 'Vous recevez une confirmation par email avec le prix final sous 24–48h.',
+  s3t: 'Paiement & départ', s3b: "Réglez en ligne par carte. Le chauffeur vous attend à l'heure convenue.",
+  fleetKicker: 'Flotte', fleetTitle: 'Pour tous les groupes', pax: 'Passagers',
+  v1: 'Taxi / Berline', v2: 'Jeep / SUV', v3: 'Minivan', v4: 'Sprinter', v5: 'Midibus', v6: 'Autocar', v7: 'Grand car',
+  onDemand: 'Sur demande', business: 'Business',
+  ctaPre: 'Prêt à partir vers', ctaAccent: 'Ouman', ctaPost: '?',
+  ctaSub: 'Faites votre demande en 2 minutes. Réponse sous 48h, sans engagement.',
+  footer: '© 2025 Uman Now — Transferts privés vers Ouman',
+  resKicker: 'Réservation', resTitle: 'Demande de transfert', resSub: 'Vers Ouman — Rosh Hashana 5786',
+  trajet: 'Votre trajet',
+  departLabel: 'Point de départ', departPrompt: 'Choisissez un départ',
+  vehicleLabel: 'Type de véhicule', vehiclePrompt: 'Choisissez un véhicule',
+  dateLabel: 'Date souhaitée', timeLabel: 'Horaire estimé', paxLabel: 'Passagers', bagsLabel: 'Bagages',
+  specialLabel: 'Demandes spéciales (optionnel)', specialPh: "Numéro de vol, horaire du vol, siège enfant…",
+  contact: 'Vos coordonnées', nameLabel: 'Nom complet', namePh: 'Prénom Nom', emailLabel: 'Email', whatsappLabel: 'WhatsApp',
+  priceKicker: 'Prix estimé', priceNote: 'Prix final confirmé sous 48h',
+  submit: 'Envoyer ma demande', reassure: 'Pas de paiement maintenant. Vous recevrez un lien de paiement après confirmation de disponibilité.',
+  confKicker: 'Demande envoyée', thanks: 'Merci', confBody: 'Notre équipe vous répond sous 48h avec le prix final et un lien de paiement.',
+  sumDepart: 'Départ', sumVehicle: 'Véhicule', sumDate: 'Date & horaire', sumPax: 'Passagers',
+  backHome: "Retour à l'accueil",
+  depGroups: [
+    { label: 'Aéroports – Moldavie', options: ['Chișinău (KIV)'] },
+    { label: 'Aéroports – Roumanie', options: ['Iași (IAS)', 'Suceava (SCV)', 'Bacău (BCM)', 'Tulcea (TCE)', 'Cluj-Napoca (CLJ)', 'Bucarest – Otopeni (OTP)'] },
+    { label: 'Aéroports – Pologne', options: ['Rzeszów (RZE)', 'Cracovie (KRK)', 'Varsovie (WAW)', 'Katowice (KTW)'] },
+    { label: 'Aéroports – Hongrie', options: ['Budapest (BUD)', 'Debrecen (DEB)'] },
+    { label: 'Aéroports – Bulgarie', options: ['Varna (VAR)', 'Burgas (BOJ)', 'Sofia (SOF)'] },
+    { label: 'Aéroports – Autriche', options: ['Vienne (VIE)'] },
+    { label: 'Frontières terrestres', options: ['Frontière Mohyliv (Moldavie/UA)', 'Frontière Palanca (Moldavie/UA)', 'Frontière Siret (Roumanie/UA)', 'Frontière Shehyni (Pologne/UA)', 'Frontières Hongrie (HU/UA)'] },
+    { label: 'Gares / Villes (Ukraine)', options: ['Vinnytsia – gare', 'Bila Tserkva – gare', 'Khmelnytskyï – gare', 'Kyiv – gare'] },
+  ],
+  vehOptions: ['Taxi / Berline — 1–4 pax', 'Jeep — 1–4 pax', 'Minivan — 5–7 pax', 'Sprinter — 15 pax', 'Midibus — 29 pax', 'Autocar — 50 pax', 'Grand car — 80 pax'],
+};
+
+const HE = {
+  dir: 'rtl',
+  how: 'איך זה עובד', fleetNav: 'צי הרכבים', reserve: 'להזמנה',
+  badge: 'ראש השנה 5786',
+  heroPre: 'ההסעה הפרטית שלכם', heroAccent: 'לאומן',
+  heroSub: 'מכל שדות התעופה באירופה. מונית, ואן, ספרינטר או אוטובוס. מחירים שקופים, שירות מוקפד, מענה מובטח תוך 48 שעות.',
+  btnPrimary: 'בקשת הסעה', btnSecondary: 'איך זה עובד',
+  statA: 'נקודות יציאה', statB: 'סוגי רכבים', statC: 'מענה מובטח',
+  procKicker: 'התהליך', procTitle: 'פשוט לגמרי',
+  s1t: 'מלאו את הטופס', s1b: 'נקודת היציאה, התאריכים ומספר הנוסעים. שתי דקות ותסיימו.',
+  s2t: 'אנחנו מאשרים זמינות', s2b: 'תקבלו אישור במייל עם המחיר הסופי תוך 24–48 שעות.',
+  s3t: 'תשלום ויציאה', s3b: 'משלמים אונליין בכרטיס. הנהג ממתין לכם בזמן שנקבע.',
+  fleetKicker: 'צי הרכבים', fleetTitle: 'לכל גודל קבוצה', pax: 'נוסעים',
+  v1: 'מונית / סדאן', v2: "ג'יפ / SUV", v3: 'מיניוואן', v4: 'ספרינטר', v5: 'מידיבוס', v6: 'אוטובוס', v7: 'אוטובוס גדול',
+  onDemand: 'לפי דרישה', business: 'עסקים',
+  ctaPre: 'מוכנים לצאת', ctaAccent: 'לאומן', ctaPost: '?',
+  ctaSub: 'הגישו בקשה בשתי דקות. מענה תוך 48 שעות, ללא התחייבות.',
+  footer: '© 2025 אומן נאו — הסעות פרטיות לאומן',
+  resKicker: 'הזמנה', resTitle: 'בקשת הסעה', resSub: 'לאומן — ראש השנה 5786',
+  trajet: 'המסלול שלכם',
+  departLabel: 'נקודת יציאה', departPrompt: 'בחרו נקודת יציאה',
+  vehicleLabel: 'סוג רכב', vehiclePrompt: 'בחרו רכב',
+  dateLabel: 'תאריך מבוקש', timeLabel: 'שעה משוערת', paxLabel: 'נוסעים', bagsLabel: 'מזוודות',
+  specialLabel: 'בקשות מיוחדות (רשות)', specialPh: 'מספר טיסה, שעת הטיסה, מושב לילד…',
+  contact: 'פרטי קשר', nameLabel: 'שם מלא', namePh: 'שם פרטי ומשפחה', emailLabel: 'אימייל', whatsappLabel: 'וואטסאפ',
+  priceKicker: 'מחיר משוער', priceNote: 'מחיר סופי יאושר תוך 48 שעות',
+  submit: 'שליחת הבקשה', reassure: 'אין תשלום כעת. תקבלו קישור לתשלום לאחר אישור הזמינות.',
+  confKicker: 'הבקשה נשלחה', thanks: 'תודה', confBody: 'הצוות שלנו יחזור אליכם תוך 48 שעות עם המחיר הסופי וקישור לתשלום.',
+  sumDepart: 'יציאה', sumVehicle: 'רכב', sumDate: 'תאריך ושעה', sumPax: 'נוסעים',
+  backHome: 'חזרה לדף הבית',
+  depGroups: [
+    { label: 'שדות תעופה – מולדובה', options: ['Chișinău (KIV)'] },
+    { label: 'שדות תעופה – רומניה', options: ['Iași (IAS)', 'Suceava (SCV)', 'Bacău (BCM)', 'Tulcea (TCE)', 'Cluj-Napoca (CLJ)', 'Bucarest – Otopeni (OTP)'] },
+    { label: 'שדות תעופה – פולין', options: ['Rzeszów (RZE)', 'Cracovie (KRK)', 'Varsovie (WAW)', 'Katowice (KTW)'] },
+    { label: 'שדות תעופה – הונגריה', options: ['Budapest (BUD)', 'Debrecen (DEB)'] },
+    { label: 'שדות תעופה – בולגריה', options: ['Varna (VAR)', 'Burgas (BOJ)', 'Sofia (SOF)'] },
+    { label: 'שדות תעופה – אוסטריה', options: ['Vienne (VIE)'] },
+    { label: 'מעברי גבול יבשתיים', options: ['מעבר מוהיליב (מולדובה/אוק׳)', 'מעבר פלנקה (מולדובה/אוק׳)', 'מעבר סירט (רומניה/אוק׳)', 'מעבר שהיני (פולין/אוק׳)', 'מעברי הונגריה (הונ׳/אוק׳)'] },
+    { label: 'תחנות / ערים (אוקראינה)', options: ['וינ׳ניצה – תחנה', 'בילה צרקבה – תחנה', 'חמלניצקי – תחנה', 'קייב – תחנה'] },
+  ],
+  vehOptions: ['מונית / סדאן — 1–4 נוסעים', "ג'יפ — 1–4 נוסעים", 'מיניוואן — 5–7 נוסעים', 'ספרינטר — 15 נוסעים', 'מידיבוס — 29 נוסעים', 'אוטובוס — 50 נוסעים', 'אוטובוס גדול — 80 נוסעים'],
+};
+
+const DICT = { fr: FR, he: HE };
+
+// PRIX — placeholder, à remplir avec les vrais tarifs (concurrence vs. Uman Now) par départ x véhicule.
+const PRICES = {};
+const DEFAULT_PRICE = { us: 190, competitor: 240 };
+function lookupPrice(depart, vehicule) {
+  if (!depart || !vehicule) return null;
+  return PRICES[depart + '|' + vehicule] || DEFAULT_PRICE;
+}
+
+let currentLang = 'fr';
+let currentDepart = '';
+let currentVehicule = '';
+
+function applyLang(lang) {
+  currentLang = lang;
+  const t = DICT[lang];
+  document.getElementById('app').setAttribute('dir', t.dir);
+  document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+  document.getElementById('btn-he').classList.toggle('active', lang === 'he');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+
+  document.getElementById('notes-textarea').placeholder = t.specialPh;
+  document.getElementById('nom-input').placeholder = t.namePh;
+
+  buildDepartOptions(t);
+  buildVehicleOptions(t);
+  updatePriceBox();
+}
+
+function buildDepartOptions(t) {
+  const sel = document.getElementById('select-depart');
+  const prevValue = sel.value;
+  sel.innerHTML = '';
+  const optPrompt = document.createElement('option');
+  optPrompt.value = '';
+  optPrompt.textContent = t.departPrompt;
+  sel.appendChild(optPrompt);
+  t.depGroups.forEach(g => {
+    const og = document.createElement('optgroup');
+    og.label = g.label;
+    g.options.forEach(o => {
+      const opt = document.createElement('option');
+      opt.textContent = o;
+      opt.value = o;
+      og.appendChild(opt);
+    });
+    sel.appendChild(og);
+  });
+  sel.value = prevValue && [...sel.options].some(o => o.value === prevValue) ? prevValue : '';
+}
+
+function buildVehicleOptions(t) {
+  const sel = document.getElementById('select-vehicule');
+  const prevValue = sel.value;
+  sel.innerHTML = '';
+  const optPrompt = document.createElement('option');
+  optPrompt.value = '';
+  optPrompt.textContent = t.vehiclePrompt;
+  sel.appendChild(optPrompt);
+  t.vehOptions.forEach(v => {
+    const opt = document.createElement('option');
+    opt.textContent = v;
+    opt.value = v;
+    sel.appendChild(opt);
+  });
+  sel.value = prevValue && [...sel.options].some(o => o.value === prevValue) ? prevValue : '';
+}
+
+function updatePriceBox() {
+  const price = lookupPrice(currentDepart, currentVehicule);
+  const box = document.getElementById('price-box');
+  if (price) {
+    box.classList.remove('hidden');
+    document.getElementById('price-competitor').textContent = price.competitor + ' €';
+    document.getElementById('price-ours').textContent = price.us + ' €';
+  } else {
+    box.classList.add('hidden');
+  }
+}
+
+function goHome() {
+  document.getElementById('home-screen').classList.remove('hidden');
+  document.getElementById('reservation-screen').classList.add('hidden');
+  document.getElementById('form-view').classList.remove('hidden');
+  document.getElementById('confirm-view').classList.add('hidden');
+  document.getElementById('reservation-form').reset();
+  currentDepart = '';
+  currentVehicule = '';
+  updatePriceBox();
+  window.scrollTo(0, 0);
+}
+
+function goReserve() {
+  document.getElementById('home-screen').classList.add('hidden');
+  document.getElementById('reservation-screen').classList.remove('hidden');
+  document.getElementById('form-view').classList.remove('hidden');
+  document.getElementById('confirm-view').classList.add('hidden');
+  window.scrollTo(0, 0);
+}
+
+document.getElementById('logo-home').addEventListener('click', goHome);
+document.getElementById('btn-reserve-nav').addEventListener('click', goReserve);
+document.getElementById('btn-reserve-hero').addEventListener('click', goReserve);
+document.getElementById('btn-reserve-cta').addEventListener('click', goReserve);
+document.getElementById('btn-back-home').addEventListener('click', goHome);
+document.getElementById('btn-fr').addEventListener('click', () => applyLang('fr'));
+document.getElementById('btn-he').addEventListener('click', () => applyLang('he'));
+
+document.getElementById('select-depart').addEventListener('change', e => {
+  currentDepart = e.target.value;
+  updatePriceBox();
+});
+document.getElementById('select-vehicule').addEventListener('change', e => {
+  currentVehicule = e.target.value;
+  updatePriceBox();
+});
+
+document.getElementById('reservation-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const date = fd.get('date') || '';
+  const horaire = fd.get('horaire') || '';
+  const dateHoraire = [date, horaire].filter(Boolean).join(' · ') || '—';
+
+  document.getElementById('confirm-name').textContent = fd.get('nom') || '';
+  document.getElementById('sum-depart').textContent = fd.get('depart') || '—';
+  document.getElementById('sum-vehicule').textContent = fd.get('vehicule') || '—';
+  document.getElementById('sum-date').textContent = dateHoraire;
+  document.getElementById('sum-pax').textContent = fd.get('passagers') || '—';
+
+  document.getElementById('form-view').classList.add('hidden');
+  document.getElementById('confirm-view').classList.remove('hidden');
+  window.scrollTo(0, 0);
+});
+
+applyLang('fr');
+</script>
+</body>
+</html>
