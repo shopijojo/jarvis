@@ -1,0 +1,128 @@
+[
+  {
+    "element": "SFX1_ambiance",
+    "debut": 0.0,
+    "fin": 21.95,
+    "gain_db": 0.3
+  },
+  {
+    "element": "MUS1_fond_conte",
+    "debut": 0.0,
+    "fin": 24.27,
+    "gain_db": -14.0
+  },
+  {
+    "element": "NA_narrateur_01-03 [0.00-5.20]",
+    "debut": 2.0,
+    "fin": 7.2,
+    "gain_db": 4.3
+  },
+  {
+    "element": "SFX2_terah_sort",
+    "debut": 6.51,
+    "fin": 10.56,
+    "gain_db": 5.7
+  },
+  {
+    "element": "NA_narrateur_01-03 [5.20-14.45]",
+    "debut": 10.81,
+    "fin": 20.05,
+    "gain_db": 4.3
+  },
+  {
+    "element": "NB_narrateur_04-06 [0.00-1.77]",
+    "debut": 20.95,
+    "fin": 22.72,
+    "gain_db": 3.1
+  },
+  {
+    "element": "SFX3_baton",
+    "debut": 22.77,
+    "fin": 23.82,
+    "gain_db": -9.0
+  },
+  {
+    "element": "SFX4_statues_brisees",
+    "debut": 22.91,
+    "fin": 26.37,
+    "gain_db": 1.6
+  },
+  {
+    "element": "MUS2_tension_morale",
+    "debut": 23.47,
+    "fin": 57.72,
+    "gain_db": -19.1
+  },
+  {
+    "element": "NB_narrateur_04-06 [1.77-5.70]",
+    "debut": 24.92,
+    "fin": 28.85,
+    "gain_db": 3.1
+  },
+  {
+    "element": "SFX5_debris",
+    "debut": 28.69,
+    "fin": 31.72,
+    "gain_db": 4.8
+  },
+  {
+    "element": "NB_narrateur_04-06 [5.70-9.86]",
+    "debut": 29.7,
+    "fin": 33.86,
+    "gain_db": 3.1
+  },
+  {
+    "element": "SFX6_terah_revient",
+    "debut": 33.58,
+    "fin": 37.63,
+    "gain_db": 14.3
+  },
+  {
+    "element": "NB_narrateur_04-06 [9.86-14.29]",
+    "debut": 37.48,
+    "fin": 41.9,
+    "gain_db": 3.1
+  },
+  {
+    "element": "07_terah",
+    "debut": 42.25,
+    "fin": 43.98,
+    "gain_db": 3.3
+  },
+  {
+    "element": "08_avraham",
+    "debut": 44.53,
+    "fin": 49.78,
+    "gain_db": -2.8
+  },
+  {
+    "element": "09_terah",
+    "debut": 50.13,
+    "fin": 52.82,
+    "gain_db": 1.7
+  },
+  {
+    "element": "10_avraham",
+    "debut": 53.72,
+    "fin": 56.72,
+    "gain_db": 0.7
+  },
+  {
+    "element": "MUS1_fond_conte",
+    "debut": 56.42,
+    "fin": 85.19,
+    "gain_db": -14.3
+  },
+  {
+    "element": "NC_narrateur_11-13 [0.00-21.32]",
+    "debut": 57.92,
+    "fin": 79.24,
+    "gain_db": 4.9
+  },
+  {
+    "element": "SFX7_fin_magique",
+    "debut": 79.64,
+    "fin": 83.69,
+    "gain_db": -8.9
+  }
+]

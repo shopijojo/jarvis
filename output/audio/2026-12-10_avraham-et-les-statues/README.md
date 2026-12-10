@@ -1,12 +1,29 @@
 # Avraham et les statues (conte audio)
 
-Conte pour enfants en hébreu, 1 min 19, produit automatiquement depuis le kit ElevenLabs (Claude Doc « Kit ElevenLabs – Avraham et les statues »).
+Conte pour enfants en hébreu, produit automatiquement depuis le kit ElevenLabs (Claude Doc « Kit ElevenLabs – Avraham et les statues »).
 
-- **Écouter :** `final/avraham-et-les-statues.mp3` (320 kbps, -16 LUFS, crête -1 dBTP)
+- **Écouter (v2, plus naturelle) :** `final/avraham-et-les-statues-v2.mp3` (1 min 25, 320 kbps, -16 LUFS, crête -1 dBTP)
+- Première version : `final/avraham-et-les-statues.mp3` (1 min 19)
 - **Flow ElevenLabs** (toutes les prises, modifiable) : https://elevenlabs.io/app/flows/NZgJRv7pThXYq6NvZsy9
-- **Coût :** environ 4 700 crédits sur 40 000 (forfait Starter)
+- **Coût :** environ 5 850 crédits sur 40 000 (forfait Starter), dont 1 150 pour les voix v2
 
-## Voix utilisées (bibliothèque ElevenLabs, hébreu natif, modèle Eleven v3)
+## Version 2 : ce qui a changé
+
+La v1 sonnait peu naturelle. Causes identifiées et corrections :
+
+| Problème en v1 | Correction en v2 |
+| --- | --- |
+| Chaque réplique du narrateur générée seule : l'intonation repart de zéro à chaque phrase | 3 longs passages générés d'un seul tenant (01-03, 04-06, 11-13) avec le modèle Eleven v4, coupés seulement dans de vrais silences repérés dans l'audio |
+| Un tag d'émotion sur chaque ligne, souvent composé (« softly, with reverence ») : surjeu | Tags simples et seulement là où le ton change (5 pour la narration au lieu de 9) |
+| Chaque réplique normalisée seule : nuances aplaties | Un seul gain par passage de narration ; pour le dialogue, un niveau par intention (colère plus fort, réplique finale d'Avraham plus douce) |
+| Réplique 04 coupée en trois autour du whoosh et du fracas | Une seule coupe, dans le « … » : le coup et le fracas y tombent, la voix reprend sur la retombée |
+| Musique baissée de 20 à 30 dB sous chaque phrase puis remontée dans chaque pause (effet de pompe, environ 14 dB de va-et-vient) | Tapis musical stable et plus bas, ducking doux (environ 3 dB de va-et-vient), remonté seulement en intro et en fin |
+
+Prises retenues (2 par élément dans `stems_v2/takes/`) : voir `CHOICE` en haut de `mix_v2.py`. Le choix s'est fait sur mesures (vraies pauses aux points de suspension, absence de bruit dans les silences, rythme des mots) et non à l'écoute : si une prise sonne mal, changer sa lettre (a ou b) et relancer `python3 mix_v2.py`.
+
+Écart voix / musique mesuré en v2 : 18 à 25 dB selon les passages (le kit demande 18 à 22), musique quasi coupée sur le cri de Terah et autour de la réplique 10.
+
+## Voix utilisées (bibliothèque ElevenLabs, hébreu natif ; v1 en Eleven v3, v2 en Eleven v4)
 
 | Personnage | Voix | voice_id |
 | --- | --- | --- |
@@ -18,11 +35,12 @@ Aucune voix n'a été créée par Voice Design : les voix natives de la biblioth
 
 ## Contenu du dossier
 
-- `stems/` : la prise retenue pour chaque réplique, bruitage et musique (`manifest.tsv` donne l'id de génération ElevenLabs de chacune)
-- `mix.py` : le mixage complet (normalisation, placement, ducking, mastering)
-- `final/conduite.json` : la conduite réelle, avec le temps de début de chaque élément
+- `stems/` : v1, la prise retenue pour chaque réplique, et les bruitages et musiques (réutilisés en v2) ; `manifest.tsv` donne l'id de génération ElevenLabs de chacun
+- `stems_v2/takes/` : les 2 prises de chaque élément de voix v2 ; `stems_v2/words.json` : le minutage mot par mot de chaque prise
+- `mix.py` : le mixage v1 ; `mix_v2.py` : le mixage v2 (il réutilise les fonctions de `mix.py`)
+- `final/conduite.json` et `final/conduite-v2.json` : la conduite réelle, avec le temps de début de chaque élément
 
-## Choix de mixage
+## Choix de mixage (v1)
 
 - Chaque élément est normalisé seul (narrateur -20 LUFS, Avraham -19,5, Terah -18,5) puis placé à la suite avec des pauses naturelles.
 - La réplique 04 est coupée dans ses deux pauses : « …מַקֵּל… » | whoosh | « וְשָׁבַר אֶת הַפְּסָלִים, » | fracas | « מִלְּבַד… ».
@@ -31,10 +49,16 @@ Aucune voix n'a été créée par Voice Design : les voix natives de la biblioth
 
 ## Refaire le mix
 
-Remplacer un fichier dans `stems/` en gardant son nom (par exemple une autre prise de `07_terah.mp3` téléchargée depuis le flow), puis :
+v2 : changer une prise dans `CHOICE` (ou un niveau dans `TARGET`) en haut de `mix_v2.py`, puis :
+
+```bash
+python3 mix_v2.py
+```
+
+v1 : remplacer un fichier dans `stems/` en gardant son nom, puis :
 
 ```bash
 python3 mix.py
 ```
 
-Le WAV 48 kHz / 24 bits est recréé dans `final/` par la même commande (il n'est pas versionné, 22 Mo).
+Le WAV 48 kHz / 24 bits est recréé dans `final/` par la même commande (il n'est pas versionné, plus de 20 Mo).
