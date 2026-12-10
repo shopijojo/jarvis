@@ -1,0 +1,152 @@
+[
+  {
+    "element": "SFX1_ambiance",
+    "debut": 0.0,
+    "fin": 20.3,
+    "gain_db": 0.3
+  },
+  {
+    "element": "MUS1",
+    "debut": 0.0,
+    "fin": 23.51,
+    "gain_db": -5.5
+  },
+  {
+    "element": "01_narrateur",
+    "debut": 2.0,
+    "fin": 5.97,
+    "gain_db": 0.8
+  },
+  {
+    "element": "SFX2_terah_sort",
+    "debut": 5.38,
+    "fin": 9.43,
+    "gain_db": 5.7
+  },
+  {
+    "element": "02_narrateur",
+    "debut": 9.73,
+    "fin": 14.8,
+    "gain_db": 0.7
+  },
+  {
+    "element": "03_narrateur",
+    "debut": 15.4,
+    "fin": 18.4,
+    "gain_db": 3.9
+  },
+  {
+    "element": "04_narrateur [0.00-1.60]",
+    "debut": 19.3,
+    "fin": 20.9,
+    "gain_db": -0.7
+  },
+  {
+    "element": "SFX3_baton",
+    "debut": 20.95,
+    "fin": 21.99,
+    "gain_db": -8.0
+  },
+  {
+    "element": "04_narrateur [1.60-2.72]",
+    "debut": 21.84,
+    "fin": 22.96,
+    "gain_db": 1.0
+  },
+  {
+    "element": "SFX4_statues_brisees",
+    "debut": 22.16,
+    "fin": 25.41,
+    "gain_db": 1.8
+  },
+  {
+    "element": "MUS2",
+    "debut": 22.71,
+    "fin": 54.69,
+    "gain_db": -11.0
+  },
+  {
+    "element": "04_narrateur [2.72-4.83]",
+    "debut": 24.51,
+    "fin": 26.63,
+    "gain_db": 0.7
+  },
+  {
+    "element": "SFX5_debris",
+    "debut": 26.57,
+    "fin": 29.6,
+    "gain_db": 8.8
+  },
+  {
+    "element": "05_narrateur",
+    "debut": 30.0,
+    "fin": 32.77,
+    "gain_db": -1.1
+  },
+  {
+    "element": "SFX6_terah_revient",
+    "debut": 32.74,
+    "fin": 36.79,
+    "gain_db": 14.3
+  },
+  {
+    "element": "06_narrateur",
+    "debut": 37.09,
+    "fin": 40.56,
+    "gain_db": 1.7
+  },
+  {
+    "element": "07_terah",
+    "debut": 41.01,
+    "fin": 42.74,
+    "gain_db": -4.8
+  },
+  {
+    "element": "08_avraham",
+    "debut": 43.34,
+    "fin": 46.97,
+    "gain_db": -2.7
+  },
+  {
+    "element": "09_terah",
+    "debut": 47.47,
+    "fin": 50.16,
+    "gain_db": -2.3
+  },
+  {
+    "element": "10_avraham",
+    "debut": 51.16,
+    "fin": 53.59,
+    "gain_db": -0.5
+  },
+  {
+    "element": "MUS1",
+    "debut": 53.39,
+    "fin": 79.22,
+    "gain_db": -5.9
+  },
+  {
+    "element": "11_narrateur",
+    "debut": 54.89,
+    "fin": 60.61,
+    "gain_db": 2.6
+  },
+  {
+    "element": "12_narrateur",
+    "debut": 61.31,
+    "fin": 67.84,
+    "gain_db": 1.8
+  },
+  {
+    "element": "13_narrateur",
+    "debut": 68.64,
+    "fin": 73.32,
+    "gain_db": 2.0
+  },
+  {
+    "element": "SFX7_fin_magique",
+    "debut": 73.67,
+    "fin": 77.72,
+    "gain_db": -8.9
+  }
+]
