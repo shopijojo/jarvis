@@ -43,7 +43,17 @@ def refine(env, hop, t, span=0.35):
     return (a + int(np.argmin(env[a:b]))) * hop
 
 
-def build_timeline():
+def build_timeline(target=None, takes=None, sfx_files=None, crash_keep=2.6, crash_fade=1.6):
+    """Conduite v3. mix_v4.py la réutilise en changeant prises, bruitages et niveaux :
+    target remplace les niveaux de v2.TARGET, takes {"07_terah": chemin} les prises,
+    sfx_files {"SFX4": chemin} les bruitages ; crash_keep et crash_fade règlent la
+    longueur gardée du fracas après sa première attaque et son fondu de sortie."""
+    target = target or v2.TARGET
+    takes, sfx_files = takes or {}, sfx_files or {}
+
+    def sfx_file(prefix):
+        return sfx_files.get(prefix) or v2.sfx_path(prefix)
+
     clips = []
     env, hop = v2.envelope_db(NARRATION)
     points = [0.0] + [refine(env, hop, t) for t in CUTS.values()] + [duration(NARRATION)]
@@ -58,17 +68,17 @@ def build_timeline():
         return c
 
     def line(key, name, at):
-        path, _ = v2.take(name)
-        c = v2.Clip(path, name, "vox", at, v2.TARGET[key] - loudness(path))
+        path = takes.get(name) or v2.take(name)[0]
+        c = v2.Clip(path, name, "vox", at, target[key] - loudness(path))
         clips.append(c)
         return c
 
     def sfx(prefix, t, **kw):
-        p = v2.sfx_path(prefix)
+        p = sfx_file(prefix)
         first, last = audible(p)
         trim = kw.pop("trim", None)
         measured = loudness(p, *(trim or (None, None)))
-        c = v2.Clip(p, p.stem, "sfx", t - first, v2.TARGET[prefix] - measured, trim=trim, **kw)
+        c = v2.Clip(p, p.stem, "sfx", t - first, target[prefix] - measured, trim=trim, **kw)
         clips.append(c)
         return c, t, t - first + min(last, c.length)
 
@@ -80,8 +90,9 @@ def build_timeline():
     # 2. « Avraham prit un bâton et brisa les statues, » | coup + fracas | « sauf la plus grande. »
     a04 = narr(2, v02.end + 0.6)
     _, _, whoosh_end = sfx("SFX3", a04.end + 0.05)
-    crash_first, _ = audible(v2.sfx_path("SFX4"))
-    _, crash_on, _ = sfx("SFX4", whoosh_end - 0.05, trim=(0, crash_first + 2.6), fade_out=1.6)
+    crash_first, _ = audible(sfx_file("SFX4"))
+    _, crash_on, _ = sfx("SFX4", whoosh_end - 0.05, trim=(0, crash_first + crash_keep),
+                         fade_out=crash_fade)
     b04 = narr(3, crash_on + 1.15)
 
     # 3. Débris sous le début de 05, pas de Terah, 06
@@ -101,15 +112,15 @@ def build_timeline():
     chime, _, _ = sfx("SFX7", v11.end + 0.4)
     total = chime.end + 1.5
 
-    p = v2.sfx_path("SFX1")
-    clips.append(v2.Clip(p, p.stem, "amb", 0.0, v2.TARGET["SFX1"] - loudness(p),
+    p = sfx_file("SFX1")
+    clips.append(v2.Clip(p, p.stem, "amb", 0.0, target["SFX1"] - loudness(p),
                          loop_len=a04.at + 1.0, fade_in=1.5, fade_out=2.0))
 
-    m1, m2 = v2.sfx_path("MUS1"), v2.sfx_path("MUS2")
+    m1, m2 = sfx_file("MUS1"), sfx_file("MUS2")
     m1_len, m2_len = duration(m1), duration(m2)
 
     def music(path, at, length, fi, fo):
-        g = v2.TARGET["MUS"] - loudness(path, 0, length)
+        g = target["MUS"] - loudness(path, 0, length)
         clips.append(v2.Clip(path, path.stem, "mus", at, g, trim=(0, length), fade_in=fi, fade_out=fo))
 
     music(m1, 0.0, min(m1_len, crash_on + 0.5), 2.0, 1.2)

@@ -9,6 +9,8 @@ Usage :
   python3 ecoute_gemini.py final/x.mp3 --script transcriptions/script_conte.txt
   python3 ecoute_gemini.py final/x.mp3 --question "Le fracas couvre-t-il la voix ?"
   python3 ecoute_gemini.py a.mp3 --compare b.mp3   (laquelle sonne le plus naturel ?)
+  python3 ecoute_gemini.py p1.mp3 p2.mp3 p3.mp3 --question "Classe ces prises…"
+      (plusieurs fichiers : chacun est annoncé par son nom, pour choisir une prise)
 
 La clé Gemini n'est jamais dans ce fichier ni dans une variable : elle est enregistrée
 dans les réglages de l'environnement Claude Code et ajoutée aux requêtes par le proxy.
@@ -88,7 +90,7 @@ def ask(parts, model):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("audio")
+    ap.add_argument("audio", nargs="+", help="un fichier, ou plusieurs prises à comparer (avec --question)")
     ap.add_argument("--script", default=str(HERE / "transcriptions" / "script_conte.txt"),
                     help="texte prévu, pour vérifier la prononciation")
     ap.add_argument("--question", help="question précise à la place de la grille complète")
@@ -100,16 +102,22 @@ def main():
     script = Path(a.script).read_text(encoding="utf-8") if Path(a.script).exists() else ""
     ref = f"\n\nScript prévu (avec les bruitages entre crochets) :\n{script}" if script else ""
 
-    if a.compare:
+    if len(a.audio) > 1:
+        if not a.question:
+            sys.exit("Avec plusieurs fichiers, précise --question (ce qu'il faut comparer).")
+        parts = [{"type": "text", "text": GRILLE.split("1.")[0] + a.question + ref}]
+        for i, f in enumerate(a.audio, 1):
+            parts += [{"type": "text", "text": f"Prise {i} : « {Path(f).stem} »"}, audio_part(f)]
+    elif a.compare:
         consigne = (GRILLE.split("1.")[0] + "Voici deux versions du même conte (A puis B). "
                     "Écoute les deux en entier. Laquelle sonne la plus naturelle et pourquoi ? "
                     "Compare narrateur, personnages, bruitages, musique et mix, avec des minutages. "
                     "Termine par ton choix (A ou B) et ce qu'il faudrait prendre de l'autre.")
-        parts = [{"type": "text", "text": consigne + ref + "\n\nVersion A :"}, audio_part(a.audio),
+        parts = [{"type": "text", "text": consigne + ref + "\n\nVersion A :"}, audio_part(a.audio[0]),
                  {"type": "text", "text": "Version B :"}, audio_part(a.compare)]
     else:
         consigne = (GRILLE.split("1.")[0] + a.question) if a.question else GRILLE
-        parts = [{"type": "text", "text": consigne + ref}, audio_part(a.audio)]
+        parts = [{"type": "text", "text": consigne + ref}, audio_part(a.audio[0])]
 
     for model in ([a.model] if a.model else MODELS):
         try:

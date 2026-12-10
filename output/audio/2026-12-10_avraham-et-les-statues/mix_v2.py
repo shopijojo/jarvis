@@ -213,8 +213,8 @@ def music_env(dips, swells):
     return f"{dip_expr(dips)}*{dip_expr(swells, depth=MUS_BOOST, ramp=1.0)}"
 
 
-def main(build=None, final_name=FINAL_NAME, cue_name="conduite-v2.json"):
-    """Rend le mix. mix_v3.py réutilise cette fonction avec sa propre conduite."""
+def main(build=None, final_name=FINAL_NAME, cue_name="conduite-v2.json", duck=DUCK):
+    """Rend le mix. mix_v3.py et mix_v4.py réutilisent cette fonction (conduite, ducking)."""
     OUT.mkdir(exist_ok=True)
     clips, total, dips, swells = (build or build_timeline)()
 
@@ -236,7 +236,7 @@ def main(build=None, final_name=FINAL_NAME, cue_name="conduite-v2.json"):
         "[vox]asplit=2[vox1][voxsc]",
         f"[mus]volume='{music_env(dips, swells)}':eval=frame[musd]",
         # ducking doux et lent : la musique reste un tapis, elle ne « pompe » pas
-        f"[musd][voxsc]{DUCK}[musduck]",
+        f"[musd][voxsc]{duck}[musduck]",
         "[vox1][sfx][amb][musduck]amix=inputs=4:normalize=0:dropout_transition=0,"
         f"apad,atrim=0:{total:.3f}[pre]",
     ]

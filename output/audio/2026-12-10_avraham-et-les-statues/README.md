@@ -2,11 +2,27 @@
 
 Conte pour enfants en hébreu, produit automatiquement depuis le kit ElevenLabs (Claude Doc « Kit ElevenLabs – Avraham et les statues »).
 
-- **Écouter (v3, narration de Jordan) :** `final/avraham-et-les-statues-v3.mp3` (1 min 18, 320 kbps, -16 LUFS, crête -1 dBTP)
+- **Écouter (v4, corrections après écoute Gemini) :** `final/avraham-et-les-statues-v4.mp3` (1 min 17, 320 kbps, -16 LUFS, crête -1 dBTP)
+- v3 (narration de Jordan, reste de la v2) : `final/avraham-et-les-statues-v3.mp3` (1 min 18)
 - v2 (narration générée par Claude en 3 passages) : `final/avraham-et-les-statues-v2.mp3` (1 min 25)
 - v1 (réplique par réplique) : `final/avraham-et-les-statues.mp3` (1 min 19)
 - **Flow ElevenLabs** (toutes les prises, modifiable) : https://elevenlabs.io/app/flows/NZgJRv7pThXYq6NvZsy9
-- **Coût :** environ 5 850 crédits sur 40 000 (forfait Starter), dont 1 150 pour les voix v2
+- **Coût :** environ 5 850 crédits sur 40 000 (forfait Starter) jusqu'à la v3, dont 1 150 pour les voix v2 ; Scribe 82 crédits ; corrections v4 environ 240 crédits (8 prises de Terah, 8 bruitages)
+
+## Version 4 : corrections après l'écoute Gemini
+
+Jordan a choisi trois corrections parmi celles proposées après l'écoute de la v3 (narration et Avraham inchangés). `mix_v4.py` reprend la conduite de la v3 et ne change que :
+
+| Problème relevé en v3 | Correction en v4 |
+| --- | --- |
+| Terah surjoué, nasal, criard (Gemini : 2,5/5) | Même voix (Erez), tags plus sobres `[upset]` et `[frustrated]`, 4 prises par réplique (Erez et Herzl). Gemini a classé les 10 prises avec les anciennes en référence : Erez b pour 07 et 09, 4/5 chacune contre 2 et 1,5 pour les anciennes (`transcriptions/choix_terah_gemini.md`). Niveau ramené à 1 dB au-dessus de la narration. |
+| Fracas qui sonne comme du bois (SFX4) | Nouveau bruitage « statues d'argile qui se brisent », 4 variantes, Gemini retient la b (4,5/5 contre 1/5). 2,4 s gardées, remonté à -20,5 LUFS car plus dense que l'ancien. |
+| Porte de Terah qui grince longtemps, ambiance film d'horreur (SFX6) | Nouveau bruitage « porte courte sans grincement puis trois pas », 4 variantes, Gemini retient la a (4,5/5 contre 1,5/5) (`transcriptions/choix_bruitages_gemini.md`). |
+| Musique jugée absente (en fait 22 à 25 dB sous la voix) | -29 LUFS au lieu de -36 et ducking un peu plus marqué (ratio 3 au lieu de 2) : +5 dB dans les pauses, +2,4 dB sous les voix. Écart voix / musique médian 21,9 dB (kit : 18 à 22), jamais moins de 15 dB sur une phrase. |
+
+Écoute Gemini de la v4 (`transcriptions/ecoute_gemini_v4.md`) : narrateur 4/5 (3,5 en v3), Terah 3,5 (2,5), bruitages 4 (2), musique 4 (jugée absente en v3), mix 3 (2), Avraham 2 (1,5). En comparaison directe, il préfère la v4 (`transcriptions/comparaison_v3_v4_gemini.md`).
+
+Reste à traiter, si Jordan le souhaite : Avraham change de couleur entre la réplique 08 (voix claire, jeune) et la réplique 10 (chuchotée, grave) ; la narration dit « וְתָמִיד רוֹצֶה » au lieu de « וְרוֹצֶה » à la phrase 13.
 
 ## Version 3 : la narration de Jordan
 
@@ -22,11 +38,22 @@ Gemini (Google) sait écouter l'audio : `ecoute_gemini.py` lui envoie un fichier
 python3 ecoute_gemini.py final/avraham-et-les-statues-v3.mp3
 python3 ecoute_gemini.py final/x.mp3 --question "Le fracas couvre-t-il la voix ?"
 python3 ecoute_gemini.py final/v2.mp3 --compare final/v3.mp3
+python3 ecoute_gemini.py prise1.mp3 prise2.mp3 prise3.mp3 --question "Classe ces prises…"
 ```
+
+Avec plusieurs fichiers, chacun est annoncé à Gemini par son nom : c'est ainsi qu'ont été choisies les prises de Terah et les bruitages de la v4.
 
 La clé Gemini est enregistrée dans les réglages de l'environnement Claude Code (jamais dans le code). Offre gratuite : modèles Flash seulement, Google peut utiliser les fichiers envoyés pour améliorer ses produits. Le script bascule sur un autre modèle Flash si l'un est saturé.
 
-Fiabilité : c'est un deuxième avis, pas une vérité. Sur la v3, son déroulé tombait à 1 s près de la conduite réelle et il a repéré un mot ajouté (confirmé par un second modèle), mais il a affirmé « aucune musique » alors qu'elle est présente, 20 à 24 dB sous la voix (donc très discrète). Écoute complète : `transcriptions/ecoute_gemini_v3.md`.
+Fiabilité : c'est un deuxième avis, pas une vérité. Sur la v3, son déroulé tombait à 1 s près de la conduite réelle et il a repéré un mot ajouté (confirmé par un second modèle), mais il a affirmé « aucune musique » alors qu'elle est présente, 20 à 24 dB sous la voix (donc très discrète). Écoute complète : `transcriptions/ecoute_gemini_v3.md`. En comparaison de deux versions (`--compare`), il lui arrive de mélanger A et B ou de nier un élément qu'il avait entendu seul (la musique tendue, l'ambiance) : pour juger un détail, mieux vaut une écoute simple ou une question précise.
+
+## Mesurer le mix sans l'écouter
+
+`mesure_ecarts.py` rend séparément la voix et la musique (après ducking) d'une conduite et donne l'écart voix / musique phrase par phrase, ainsi que la crête de chaque bruitage :
+
+```bash
+python3 mesure_ecarts.py mix_v4
+```
 
 ## Vérifier ce qui est dit (Scribe)
 
@@ -71,11 +98,11 @@ Aucune voix n'a été créée par Voice Design : les voix natives de la biblioth
 ## Contenu du dossier
 
 - `stems/` : v1, la prise retenue pour chaque réplique, et les bruitages et musiques (réutilisés en v2) ; `manifest.tsv` donne l'id de génération ElevenLabs de chacun
-- `stems_v3/` : la narration générée par Jordan (v3)
+- `stems_v3/` : la narration générée par Jordan (v3) ; `stems_v3/takes/` les 8 prises de Terah v4 et `stems_v3/sfx/` les 8 bruitages v4 (SFX4 argile, SFX6 porte)
 - `stems_v2/takes/` : les 2 prises de chaque élément de voix v2 ; `stems_v2/words.json` : le minutage mot par mot de chaque prise
-- `mix.py` : le mixage v1 ; `mix_v2.py` : le mixage v2 ; `mix_v3.py` : le mixage v3 (chacun réutilise les fonctions du précédent)
+- `mix.py` : le mixage v1 ; `mix_v2.py` : le mixage v2 ; `mix_v3.py` : le mixage v3 ; `mix_v4.py` : le mixage v4 (chacun réutilise les fonctions du précédent) ; `mesure_ecarts.py` : mesure des écarts voix / musique
 - `verif_transcription.py` et `transcriptions/` : contrôle des mots prononcés (voir plus haut)
-- `final/conduite.json`, `conduite-v2.json` et `conduite-v3.json` : la conduite réelle, avec le temps de début de chaque élément
+- `final/conduite.json`, `conduite-v2.json`, `conduite-v3.json` et `conduite-v4.json` : la conduite réelle, avec le temps de début de chaque élément
 
 ## Choix de mixage (v1)
 
@@ -85,6 +112,12 @@ Aucune voix n'a été créée par Voice Design : les voix natives de la biblioth
 - La musique baisse automatiquement sous les voix (19 à 30 dB d'écart selon les répliques) et remonte dans les pauses. Elle est presque coupée avant le cri de Terah (07) et pendant la seconde de silence avant la réplique 10.
 
 ## Refaire le mix
+
+v4 : changer une prise dans `TAKES`, un bruitage dans `SFX_FILES` ou un niveau dans `TARGET` en haut de `mix_v4.py`, puis :
+
+```bash
+python3 mix_v4.py
+```
 
 v3 : ajuster `CUTS` ou `NARRATION_TARGET` en haut de `mix_v3.py`, puis :
 
