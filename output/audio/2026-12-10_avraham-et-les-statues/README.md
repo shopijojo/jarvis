@@ -2,10 +2,17 @@
 
 Conte pour enfants en hébreu, produit automatiquement depuis le kit ElevenLabs (Claude Doc « Kit ElevenLabs – Avraham et les statues »).
 
-- **Écouter (v2, plus naturelle) :** `final/avraham-et-les-statues-v2.mp3` (1 min 25, 320 kbps, -16 LUFS, crête -1 dBTP)
-- Première version : `final/avraham-et-les-statues.mp3` (1 min 19)
+- **Écouter (v3, narration de Jordan) :** `final/avraham-et-les-statues-v3.mp3` (1 min 18, 320 kbps, -16 LUFS, crête -1 dBTP)
+- v2 (narration générée par Claude en 3 passages) : `final/avraham-et-les-statues-v2.mp3` (1 min 25)
+- v1 (réplique par réplique) : `final/avraham-et-les-statues.mp3` (1 min 19)
 - **Flow ElevenLabs** (toutes les prises, modifiable) : https://elevenlabs.io/app/flows/NZgJRv7pThXYq6NvZsy9
 - **Coût :** environ 5 850 crédits sur 40 000 (forfait Starter), dont 1 150 pour les voix v2
+
+## Version 3 : la narration de Jordan
+
+Jordan a généré lui-même toute la narration d'un seul tenant sur ElevenLabs (voix Nimrod, Eleven v4, stabilité 0,5, similarité 0,75) : `stems_v3/narration_jordan_nimrod_v4.mp3`, 43,6 s. `mix_v3.py` la place à la place de la narration v2, avec un seul gain sur toute sa durée, et garde tout le reste de la v2 (répliques de Terah et d'Avraham, bruitages, musique, réglages).
+
+Le fichier n'a pas de minutage mot par mot : il est coupé dans ses silences, aux instants de `CUTS` en haut de `mix_v3.py`. Le découpage a été déduit des pauses et des durées, pas d'une écoute : 01 | 02-03 | 04 jusqu'à « הַפְּסָלִים, » | fracas | « מִלְּבַד… » | 05 | 06 | dialogue | 11-13. Si un bruitage tombe au mauvais endroit, corriger l'instant correspondant et relancer `python3 mix_v3.py`.
 
 ## Version 2 : ce qui a changé
 
@@ -36,9 +43,10 @@ Aucune voix n'a été créée par Voice Design : les voix natives de la biblioth
 ## Contenu du dossier
 
 - `stems/` : v1, la prise retenue pour chaque réplique, et les bruitages et musiques (réutilisés en v2) ; `manifest.tsv` donne l'id de génération ElevenLabs de chacun
+- `stems_v3/` : la narration générée par Jordan (v3)
 - `stems_v2/takes/` : les 2 prises de chaque élément de voix v2 ; `stems_v2/words.json` : le minutage mot par mot de chaque prise
-- `mix.py` : le mixage v1 ; `mix_v2.py` : le mixage v2 (il réutilise les fonctions de `mix.py`)
-- `final/conduite.json` et `final/conduite-v2.json` : la conduite réelle, avec le temps de début de chaque élément
+- `mix.py` : le mixage v1 ; `mix_v2.py` : le mixage v2 ; `mix_v3.py` : le mixage v3 (chacun réutilise les fonctions du précédent)
+- `final/conduite.json`, `conduite-v2.json` et `conduite-v3.json` : la conduite réelle, avec le temps de début de chaque élément
 
 ## Choix de mixage (v1)
 
@@ -48,6 +56,12 @@ Aucune voix n'a été créée par Voice Design : les voix natives de la biblioth
 - La musique baisse automatiquement sous les voix (19 à 30 dB d'écart selon les répliques) et remonte dans les pauses. Elle est presque coupée avant le cri de Terah (07) et pendant la seconde de silence avant la réplique 10.
 
 ## Refaire le mix
+
+v3 : ajuster `CUTS` ou `NARRATION_TARGET` en haut de `mix_v3.py`, puis :
+
+```bash
+python3 mix_v3.py
+```
 
 v2 : changer une prise dans `CHOICE` (ou un niveau dans `TARGET`) en haut de `mix_v2.py`, puis :
 

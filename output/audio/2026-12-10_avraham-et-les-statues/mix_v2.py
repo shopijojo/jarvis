@@ -213,9 +213,10 @@ def music_env(dips, swells):
     return f"{dip_expr(dips)}*{dip_expr(swells, depth=MUS_BOOST, ramp=1.0)}"
 
 
-def main():
+def main(build=None, final_name=FINAL_NAME, cue_name="conduite-v2.json"):
+    """Rend le mix. mix_v3.py réutilise cette fonction avec sa propre conduite."""
     OUT.mkdir(exist_ok=True)
-    clips, total, dips, swells = build_timeline()
+    clips, total, dips, swells = (build or build_timeline)()
 
     inputs, chains = [], []
     for i, c in enumerate(clips):
@@ -240,7 +241,7 @@ def main():
         f"apad,atrim=0:{total:.3f}[pre]",
     ]
 
-    premix = OUT / "_premix_v2.wav"
+    premix = OUT / f"_premix_{final_name}.wav"
     run(["ffmpeg", "-y", "-hide_banner", *inputs, "-filter_complex", ";".join(graph),
          "-map", "[pre]", "-ar", str(SR), "-c:a", "pcm_f32le", str(premix)])
 
@@ -251,8 +252,8 @@ def main():
           f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:"
           f"offset={m['target_offset']}")
-    wav = OUT / f"{FINAL_NAME}.wav"
-    mp3 = OUT / f"{FINAL_NAME}.mp3"
+    wav = OUT / f"{final_name}.wav"
+    mp3 = OUT / f"{final_name}.mp3"
     run(["ffmpeg", "-y", "-hide_banner", "-i", str(premix), "-af", ln, "-ar", str(SR),
          "-c:a", "pcm_s24le", str(wav)])
     run(["ffmpeg", "-y", "-hide_banner", "-i", str(wav), "-c:a", "libmp3lame",
@@ -261,7 +262,7 @@ def main():
 
     cue = [{"element": c.name, "debut": round(c.at, 2), "fin": round(c.end, 2),
             "gain_db": round(c.gain, 1)} for c in sorted(clips, key=lambda c: c.at)]
-    (OUT / "conduite-v2.json").write_text(json.dumps(cue, ensure_ascii=False, indent=2))
+    (OUT / cue_name).write_text(json.dumps(cue, ensure_ascii=False, indent=2))
     print(f"Durée : {total:.1f} s")
     for row in cue:
         print(f"{row['debut']:6.2f} → {row['fin']:6.2f}  {row['gain_db']:+5.1f} dB  {row['element']}")

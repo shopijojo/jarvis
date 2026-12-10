@@ -1,0 +1,128 @@
+[
+  {
+    "element": "SFX1_ambiance",
+    "debut": 0.0,
+    "fin": 20.5,
+    "gain_db": 0.3
+  },
+  {
+    "element": "MUS1_fond_conte",
+    "debut": 0.0,
+    "fin": 23.69,
+    "gain_db": -13.5
+  },
+  {
+    "element": "narration Jordan [0.00-5.21]",
+    "debut": 2.0,
+    "fin": 7.21,
+    "gain_db": 3.8
+  },
+  {
+    "element": "SFX2_terah_sort",
+    "debut": 6.52,
+    "fin": 10.57,
+    "gain_db": 5.7
+  },
+  {
+    "element": "narration Jordan [5.21-13.29]",
+    "debut": 10.82,
+    "fin": 18.9,
+    "gain_db": 3.8
+  },
+  {
+    "element": "narration Jordan [13.29-15.94]",
+    "debut": 19.5,
+    "fin": 22.15,
+    "gain_db": 3.8
+  },
+  {
+    "element": "SFX3_baton",
+    "debut": 22.2,
+    "fin": 23.24,
+    "gain_db": -9.0
+  },
+  {
+    "element": "SFX4_statues_brisees",
+    "debut": 22.33,
+    "fin": 25.79,
+    "gain_db": 1.6
+  },
+  {
+    "element": "MUS2_tension_morale",
+    "debut": 22.89,
+    "fin": 53.65,
+    "gain_db": -18.9
+  },
+  {
+    "element": "narration Jordan [15.94-18.09]",
+    "debut": 24.34,
+    "fin": 26.49,
+    "gain_db": 3.8
+  },
+  {
+    "element": "SFX5_debris",
+    "debut": 26.34,
+    "fin": 29.37,
+    "gain_db": 4.8
+  },
+  {
+    "element": "narration Jordan [18.09-20.97]",
+    "debut": 27.34,
+    "fin": 30.22,
+    "gain_db": 3.8
+  },
+  {
+    "element": "SFX6_terah_revient",
+    "debut": 29.94,
+    "fin": 33.99,
+    "gain_db": 14.3
+  },
+  {
+    "element": "narration Jordan [20.97-24.96]",
+    "debut": 33.84,
+    "fin": 37.83,
+    "gain_db": 3.8
+  },
+  {
+    "element": "07_terah",
+    "debut": 38.18,
+    "fin": 39.9,
+    "gain_db": 3.3
+  },
+  {
+    "element": "08_avraham",
+    "debut": 40.45,
+    "fin": 45.7,
+    "gain_db": -2.8
+  },
+  {
+    "element": "09_terah",
+    "debut": 46.05,
+    "fin": 48.74,
+    "gain_db": 1.7
+  },
+  {
+    "element": "10_avraham",
+    "debut": 49.64,
+    "fin": 52.65,
+    "gain_db": 0.7
+  },
+  {
+    "element": "MUS1_fond_conte",
+    "debut": 52.35,
+    "fin": 78.49,
+    "gain_db": -13.8
+  },
+  {
+    "element": "narration Jordan [24.96-43.65]",
+    "debut": 53.85,
+    "fin": 72.54,
+    "gain_db": 3.8
+  },
+  {
+    "element": "SFX7_fin_magique",
+    "debut": 72.94,
+    "fin": 76.99,
+    "gain_db": -8.9
+  }
+]
