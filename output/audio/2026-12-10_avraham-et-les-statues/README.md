@@ -2,12 +2,24 @@
 
 Conte pour enfants en hébreu, produit automatiquement depuis le kit ElevenLabs (Claude Doc « Kit ElevenLabs – Avraham et les statues »).
 
-- **Écouter (v4, corrections après écoute Gemini) :** `final/avraham-et-les-statues-v4.mp3` (1 min 17, 320 kbps, -16 LUFS, crête -1 dBTP)
+- **Écouter (v5, réplique 10 d'Avraham refaite) :** `final/avraham-et-les-statues-v5.mp3` (1 min 18, 320 kbps, -16 LUFS, crête -1 dBTP)
+- v4 (Terah, fracas, porte et musique corrigés) : `final/avraham-et-les-statues-v4.mp3` (1 min 17)
 - v3 (narration de Jordan, reste de la v2) : `final/avraham-et-les-statues-v3.mp3` (1 min 18)
 - v2 (narration générée par Claude en 3 passages) : `final/avraham-et-les-statues-v2.mp3` (1 min 25)
 - v1 (réplique par réplique) : `final/avraham-et-les-statues.mp3` (1 min 19)
 - **Flow ElevenLabs** (toutes les prises, modifiable) : https://elevenlabs.io/app/flows/NZgJRv7pThXYq6NvZsy9
-- **Coût :** environ 5 850 crédits sur 40 000 (forfait Starter) jusqu'à la v3, dont 1 150 pour les voix v2 ; Scribe 82 crédits ; corrections v4 environ 240 crédits (8 prises de Terah, 8 bruitages)
+- **Coût :** environ 5 850 crédits sur 40 000 (forfait Starter) jusqu'à la v3, dont 1 150 pour les voix v2 ; Scribe 82 crédits ; corrections v4 environ 240 crédits (8 prises de Terah, 8 bruitages) ; v5 environ 220 crédits (4 prises d'Avraham)
+
+## Version 5 : la remontrance d'Avraham
+
+En v4, la réplique 10 d'Avraham était chuchotée et grave, comme une autre voix que sa réplique 08. Or « יִשְׁמְעוּ אוֹזְנֶיךָ, מַה שֶּׁפִּיךָ אוֹמֵר » est une remontrance : Avraham met son père face à sa propre contradiction et le laisse sans réponse.
+
+- Même voix (Dorian), tags `[confident] [pointedly]`, sans les points de suspension qui provoquaient le chuchotement.
+- 4 prises : 2 de la réplique seule, 2 des répliques 08 et 10 générées d'un seul tenant puis coupées dans la pause (`stems_v5/takes/`).
+- Gemini a écouté chaque prise dans le petit dialogue 08, 09, 10 (`transcriptions/choix_avraham_gemini.md`) : la réplique seule, prise b, l'emporte (4,5/5, même voix qu'en 08, ferme et posée) ; les prises d'un seul tenant sonnaient criées.
+- Niveau -20 LUFS comme la réplique 08 ; silence de 2,2 s (au lieu de 1,2) avant la morale, pour que Terah reste sans réponse.
+
+Écoute Gemini de la v5 (`transcriptions/ecoute_gemini_v5.md`) : Avraham 3/5 (2 en v4), mix 4/5 (3), narrateur 4,5, Terah 4. Il se contredit en partie : écoutée dans le mix complet, il trouve la réplique 10 un peu sèche et d'un timbre légèrement différent de la 08, alors qu'en comparaison il la jugeait raccord. À trancher à l'oreille. Autre prise possible : `10_avraham_seule_a.mp3` (3,5/5, intonation un peu plus haute), à mettre dans `TAKES` de `mix_v5.py`.
 
 ## Version 4 : corrections après l'écoute Gemini
 
@@ -99,10 +111,11 @@ Aucune voix n'a été créée par Voice Design : les voix natives de la biblioth
 
 - `stems/` : v1, la prise retenue pour chaque réplique, et les bruitages et musiques (réutilisés en v2) ; `manifest.tsv` donne l'id de génération ElevenLabs de chacun
 - `stems_v3/` : la narration générée par Jordan (v3) ; `stems_v3/takes/` les 8 prises de Terah v4 et `stems_v3/sfx/` les 8 bruitages v4 (SFX4 argile, SFX6 porte)
+- `stems_v5/takes/` : les 4 prises de la réplique 10 d'Avraham (v5) ; les prises d'un seul tenant sont aussi coupées en 08 et 10 (fichiers `.flac`)
 - `stems_v2/takes/` : les 2 prises de chaque élément de voix v2 ; `stems_v2/words.json` : le minutage mot par mot de chaque prise
-- `mix.py` : le mixage v1 ; `mix_v2.py` : le mixage v2 ; `mix_v3.py` : le mixage v3 ; `mix_v4.py` : le mixage v4 (chacun réutilise les fonctions du précédent) ; `mesure_ecarts.py` : mesure des écarts voix / musique
+- `mix.py` : le mixage v1 ; `mix_v2.py` : le mixage v2 ; `mix_v3.py` : le mixage v3 ; `mix_v4.py` : le mixage v4 ; `mix_v5.py` : le mixage v5 (chacun réutilise les fonctions du précédent) ; `mesure_ecarts.py` : mesure des écarts voix / musique
 - `verif_transcription.py` et `transcriptions/` : contrôle des mots prononcés (voir plus haut)
-- `final/conduite.json`, `conduite-v2.json`, `conduite-v3.json` et `conduite-v4.json` : la conduite réelle, avec le temps de début de chaque élément
+- `final/conduite.json`, `conduite-v2.json`, `conduite-v3.json`, `conduite-v4.json` et `conduite-v5.json` : la conduite réelle, avec le temps de début de chaque élément
 
 ## Choix de mixage (v1)
 
@@ -112,6 +125,12 @@ Aucune voix n'a été créée par Voice Design : les voix natives de la biblioth
 - La musique baisse automatiquement sous les voix (19 à 30 dB d'écart selon les répliques) et remonte dans les pauses. Elle est presque coupée avant le cri de Terah (07) et pendant la seconde de silence avant la réplique 10.
 
 ## Refaire le mix
+
+v5 : changer la prise de la réplique 10 dans `TAKES`, son niveau dans `TARGET` ou le silence qui la suit (`pause_after_10`) dans `mix_v5.py`, puis :
+
+```bash
+python3 mix_v5.py
+```
 
 v4 : changer une prise dans `TAKES`, un bruitage dans `SFX_FILES` ou un niveau dans `TARGET` en haut de `mix_v4.py`, puis :
 

@@ -43,11 +43,13 @@ def refine(env, hop, t, span=0.35):
     return (a + int(np.argmin(env[a:b]))) * hop
 
 
-def build_timeline(target=None, takes=None, sfx_files=None, crash_keep=2.6, crash_fade=1.6):
+def build_timeline(target=None, takes=None, sfx_files=None, crash_keep=2.6, crash_fade=1.6,
+                   pause_after_10=1.2):
     """Conduite v3. mix_v4.py la réutilise en changeant prises, bruitages et niveaux :
     target remplace les niveaux de v2.TARGET, takes {"07_terah": chemin} les prises,
     sfx_files {"SFX4": chemin} les bruitages ; crash_keep et crash_fade règlent la
-    longueur gardée du fracas après sa première attaque et son fondu de sortie."""
+    longueur gardée du fracas après sa première attaque et son fondu de sortie ;
+    pause_after_10 le silence entre la dernière réplique d'Avraham et la morale."""
     target = target or v2.TARGET
     takes, sfx_files = takes or {}, sfx_files or {}
 
@@ -108,7 +110,7 @@ def build_timeline(target=None, takes=None, sfx_files=None, crash_keep=2.6, cras
     v10 = line("10", "10_avraham", v09.end + 0.9)
 
     # 5. La morale, puis le carillon
-    v11 = narr(6, v10.end + 1.2)
+    v11 = narr(6, v10.end + pause_after_10)
     chime, _, _ = sfx("SFX7", v11.end + 0.4)
     total = chime.end + 1.5
 
