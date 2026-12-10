@@ -14,6 +14,20 @@ Jordan a généré lui-même toute la narration d'un seul tenant sur ElevenLabs 
 
 Le fichier n'a pas de minutage mot par mot : il est coupé dans ses silences, aux instants de `CUTS` en haut de `mix_v3.py`. Le découpage a été déduit des pauses et des durées, pas d'une écoute : 01 | 02-03 | 04 jusqu'à « הַפְּסָלִים, » | fracas | « מִלְּבַד… » | 05 | 06 | dialogue | 11-13. Si un bruitage tombe au mauvais endroit, corriger l'instant correspondant et relancer `python3 mix_v3.py`.
 
+## Faire écouter par Gemini
+
+Gemini (Google) sait écouter l'audio : `ecoute_gemini.py` lui envoie un fichier avec le script et une grille d'écoute (déroulé minuté, problèmes, notes de naturel, 3 corrections prioritaires).
+
+```bash
+python3 ecoute_gemini.py final/avraham-et-les-statues-v3.mp3
+python3 ecoute_gemini.py final/x.mp3 --question "Le fracas couvre-t-il la voix ?"
+python3 ecoute_gemini.py final/v2.mp3 --compare final/v3.mp3
+```
+
+La clé Gemini est enregistrée dans les réglages de l'environnement Claude Code (jamais dans le code). Offre gratuite : modèles Flash seulement, Google peut utiliser les fichiers envoyés pour améliorer ses produits. Le script bascule sur un autre modèle Flash si l'un est saturé.
+
+Fiabilité : c'est un deuxième avis, pas une vérité. Sur la v3, son déroulé tombait à 1 s près de la conduite réelle et il a repéré un mot ajouté (confirmé par un second modèle), mais il a affirmé « aucune musique » alors qu'elle est présente, 20 à 24 dB sous la voix (donc très discrète). Écoute complète : `transcriptions/ecoute_gemini_v3.md`.
+
 ## Vérifier ce qui est dit (Scribe)
 
 Claude ne peut pas écouter l'audio. Pour vérifier les mots réellement prononcés, on fait transcrire l'audio par Scribe (ElevenLabs) et on compare avec le script :
@@ -26,7 +40,7 @@ Le script signale les mots manquants, ajoutés ou différents (l'orthographe san
 
 **Piège :** Scribe appliqué directement sur une voix générée par ElevenLabs ne transcrit pas : il renvoie le texte d'origine (avec voyelles et tags, 0 crédit). Il faut d'abord faire passer l'audio par une étape « script » du flow (nœud *Dialogue bout à bout (pour écoute Scribe)*) qui crée un nouveau fichier. Coût mesuré : 82 crédits pour 15 s d'audio (environ 5,5 crédits par seconde).
 
-Résultat sur le dialogue de la v3 (répliques 07 à 10) : 26 mots sur 26 conformes, hébreu détecté à 99,99 %. La narration de Jordan n'a pas encore été vérifiée : elle n'est pas dans le flow ElevenLabs.
+Résultat sur le dialogue de la v3 (répliques 07 à 10) : 26 mots sur 26 conformes, hébreu détecté à 99,99 %. Narration de Jordan, transcrite par Gemini (`transcriptions/narration_jordan_gemini.txt`) : 99 mots sur 100 conformes, un mot ajouté à la phrase 13 (« וְתָמִיד רוֹצֶה » au lieu de « וְרוֹצֶה »).
 
 ## Version 2 : ce qui a changé
 
