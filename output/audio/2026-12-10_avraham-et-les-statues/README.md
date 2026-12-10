@@ -14,6 +14,20 @@ Jordan a généré lui-même toute la narration d'un seul tenant sur ElevenLabs 
 
 Le fichier n'a pas de minutage mot par mot : il est coupé dans ses silences, aux instants de `CUTS` en haut de `mix_v3.py`. Le découpage a été déduit des pauses et des durées, pas d'une écoute : 01 | 02-03 | 04 jusqu'à « הַפְּסָלִים, » | fracas | « מִלְּבַד… » | 05 | 06 | dialogue | 11-13. Si un bruitage tombe au mauvais endroit, corriger l'instant correspondant et relancer `python3 mix_v3.py`.
 
+## Vérifier ce qui est dit (Scribe)
+
+Claude ne peut pas écouter l'audio. Pour vérifier les mots réellement prononcés, on fait transcrire l'audio par Scribe (ElevenLabs) et on compare avec le script :
+
+```bash
+python3 verif_transcription.py transcriptions/dialogue_prevu.txt transcriptions/dialogue_v3_scribe.json
+```
+
+Le script signale les mots manquants, ajoutés ou différents (l'orthographe sans voyelles et les lettres finales sont tolérées) et les mots anormalement longs.
+
+**Piège :** Scribe appliqué directement sur une voix générée par ElevenLabs ne transcrit pas : il renvoie le texte d'origine (avec voyelles et tags, 0 crédit). Il faut d'abord faire passer l'audio par une étape « script » du flow (nœud *Dialogue bout à bout (pour écoute Scribe)*) qui crée un nouveau fichier. Coût mesuré : 82 crédits pour 15 s d'audio (environ 5,5 crédits par seconde).
+
+Résultat sur le dialogue de la v3 (répliques 07 à 10) : 26 mots sur 26 conformes, hébreu détecté à 99,99 %. La narration de Jordan n'a pas encore été vérifiée : elle n'est pas dans le flow ElevenLabs.
+
 ## Version 2 : ce qui a changé
 
 La v1 sonnait peu naturelle. Causes identifiées et corrections :
@@ -46,6 +60,7 @@ Aucune voix n'a été créée par Voice Design : les voix natives de la biblioth
 - `stems_v3/` : la narration générée par Jordan (v3)
 - `stems_v2/takes/` : les 2 prises de chaque élément de voix v2 ; `stems_v2/words.json` : le minutage mot par mot de chaque prise
 - `mix.py` : le mixage v1 ; `mix_v2.py` : le mixage v2 ; `mix_v3.py` : le mixage v3 (chacun réutilise les fonctions du précédent)
+- `verif_transcription.py` et `transcriptions/` : contrôle des mots prononcés (voir plus haut)
 - `final/conduite.json`, `conduite-v2.json` et `conduite-v3.json` : la conduite réelle, avec le temps de début de chaque élément
 
 ## Choix de mixage (v1)
